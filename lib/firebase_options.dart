@@ -10,6 +10,11 @@ class DefaultFirebaseOptions {
     storageBucket: 'mahasiswa-app-97951.firebasestorage.app',
   );
 
+  /// OPSIONAL. Web client ID dari Firebase:
+  /// Authentication > Sign-in method > Google > Web SDK configuration.
+  /// Biarkan kosong dulu; isi hanya kalau login Google gagal (idToken null).
+  static const String googleServerClientId = '';
+
   static bool get isConfigured =>
       !android.apiKey.startsWith('ISI_') && !android.appId.startsWith('ISI_');
 }
