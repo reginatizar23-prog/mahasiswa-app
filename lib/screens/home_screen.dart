@@ -4,6 +4,7 @@ import '../models/mahasiswa.dart';
 import '../services/mahasiswa_service.dart';
 import 'form_screen.dart';
 import 'detail_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -83,6 +84,18 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Data Mahasiswa'),
         elevation: 2,
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.account_circle),
+            tooltip: 'Profil & Logout',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [
