@@ -50,3 +50,13 @@ lib/
 ## Catatan
 - Rules `allow read, write: if true` hanya untuk latihan, jangan dipakai di aplikasi sungguhan.
 - Data yang dibuat manual di console harus punya field `createdAt` (timestamp) supaya muncul di daftar.
+
+## Login Google (modul lanjutan)
+1. Firebase Console -> Authentication -> Get started -> Sign-in method -> Google -> Enable, isi email support, Save.
+2. Project settings -> Your apps -> Add fingerprint, isi SHA-1 dan SHA-256 dari keystore/debug.keystore:
+   - SHA-1: 5B:DF:1D:32:C5:39:11:15:8A:BE:EA:16:61:7C:0A:50:12:EA:94:0B
+   - SHA-256: 7E:1F:2E:98:2C:CE:F0:36:B8:89:F5:B1:67:F2:99:F1:89:66:53:0C:D1:2C:2A:F1:C6:58:A9:63:64:9E:12:F2
+3. Firestore -> Rules: tempel isi firestore.rules, Publish.
+4. Push ke GitHub, tunggu build, install APK.
+Kalau login gagal karena idToken null, isi googleServerClientId di lib/firebase_options.dart
+(Web client ID di Authentication -> Sign-in method -> Google -> Web SDK configuration).

@@ -13,6 +13,8 @@ dependencies:
   # Firebase
   firebase_core: ^3.8.0
   cloud_firestore: ^5.5.0
+  firebase_auth: ^5.3.0
+  google_sign_in: ^6.2.1
 
   # State management & UI
   provider: ^6.1.2
